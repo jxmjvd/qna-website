@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study Q&A Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #4a90e2;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 700px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+    h2 {
+      margin-top: 0;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      background: #4a90e2;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #3b7bcc;
+    }
+    .answer {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e6f0ff;
+      border-left: 5px solid #4a90e2;
+      border-radius: 6px;
+      animation: fadeIn 0.4s ease;
+    }
+    .features {
+      margin-top: 40px;
+      padding: 20px;
+      background: #f0f8ff;
+      border: 1px dashed #4a90e2;
+      border-radius: 8px;
+    }
+    .features h3 {
+      margin-top: 0;
+      color: #333;
+    }
+    .features ul {
+      list-style-type: "✅ ";
+      padding-left: 20px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Study Q&A Helper</h1>
+  </header>
+
+  <div class="container">
+    <h2>Ask a Study Question</h2>
+    <input type="text" id="questionInput" placeholder="e.g. What is photosynthesis?">
+    <button onclick="getAnswer()">Get Answer</button>
+    <div id="answerBox" class="answer" style="display: none;"></div>
+    <button onclick="speakAnswer()">🔊 Speak Again</button>
+
+    <div class="features">
+      <h3>✅ Features:</h3>
+      <ul>
+        <li>Ask questions and get pre-defined study answers</li>
+        <li>Auto text-to-speech: answers are read aloud automatically</li>
+        <li>“Speak Again” button lets you repeat the answer</li>
+        <li>Works offline in any modern browser</li>
+        <li>All code in one file (HTML + CSS + JS)</li>
+        <li>Free and simple to use for students</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function getAnswer() {
+      const question = document.getElementById("questionInput").value.toLowerCase();
+      const answerBox = document.getElementById("answerBox");
+      let answer = "";
+
+      // Simple Q&A logic
+      if (question.includes("photosynthesis")) {
+        answer = "Photosynthesis is the process by which green plants make their own food using sunlight, carbon dioxide, and water.";
+      } else if (question.includes("newton's law")) {
+        answer = "Newton's laws describe the motion of objects and the forces acting on them.";
+      } else if (question.includes("water formula") || question.includes("h2o")) {
+        answer = "The chemical formula of water is H2O, meaning it has two hydrogen atoms and one oxygen atom.";
+      } else if (question.includes("gravity")) {
+        answer = "Gravity is the force that pulls objects toward the Earth.";
+      } else if (question.includes("cell")) {
+        answer = "A cell is the smallest structural and functional unit of life.";
+      } else {
+        answer = "Sorry, I don't know the answer. Please ask a different question.";
+      }
+
+      answerBox.textContent = answer;
+      answerBox.style.display = "block";
+      speakText(answer); // Speak the answer automatically
+    }
+
+    function speakAnswer() {
+      const answerText = document.getElementById("answerBox").textContent;
+      speakText(answerText);
+    }
+
+    function speakText(text) {
+      if (!text) return;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      speechSynthesis.speak(utterance);
+    }
+  </script>
+
+</body>
+</html>
